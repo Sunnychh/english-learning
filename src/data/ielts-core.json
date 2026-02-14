@@ -1,0 +1,156 @@
+{
+  "name": "IELTS 雅思核心词汇",
+  "description": "100 个雅思高频核心词汇，涵盖学术、环境、科技、健康等主题",
+  "units": [
+    {
+      "name": "Unit 1 - 学术基础",
+      "words": [
+        { "word": "analyze", "phonetic": "/ˈænəlaɪz/", "definition": "分析", "sentence": { "en": "Scientists analyze data to find patterns.", "zh": "科学家分析数据以寻找规律。" } },
+        { "word": "approach", "phonetic": "/əˈproʊtʃ/", "definition": "方法；接近", "sentence": { "en": "We need a new approach to solve this problem.", "zh": "我们需要一种新方法来解决这个问题。" } },
+        { "word": "concept", "phonetic": "/ˈkɑːnsept/", "definition": "概念", "sentence": { "en": "The concept of sustainability is widely discussed.", "zh": "可持续性的概念被广泛讨论。" } },
+        { "word": "data", "phonetic": "/ˈdeɪtə/", "definition": "数据", "sentence": { "en": "The data suggests a significant trend.", "zh": "数据表明了一个显著的趋势。" } },
+        { "word": "evidence", "phonetic": "/ˈevɪdəns/", "definition": "证据", "sentence": { "en": "There is strong evidence to support this theory.", "zh": "有强有力的证据支持这个理论。" } },
+        { "word": "factor", "phonetic": "/ˈfæktər/", "definition": "因素", "sentence": { "en": "Economic factors play an important role.", "zh": "经济因素起着重要作用。" } },
+        { "word": "method", "phonetic": "/ˈmeθəd/", "definition": "方法", "sentence": { "en": "This method is more effective than the old one.", "zh": "这种方法比旧方法更有效。" } },
+        { "word": "research", "phonetic": "/rɪˈsɜːrtʃ/", "definition": "研究", "sentence": { "en": "Further research is needed in this area.", "zh": "这个领域需要进一步研究。" } },
+        { "word": "significant", "phonetic": "/sɪɡˈnɪfɪkənt/", "definition": "重要的；显著的", "sentence": { "en": "The results are statistically significant.", "zh": "结果在统计上是显著的。" } },
+        { "word": "theory", "phonetic": "/ˈθɪəri/", "definition": "理论", "sentence": { "en": "Darwin's theory of evolution changed biology.", "zh": "达尔文的进化论改变了生物学。" } }
+      ]
+    },
+    {
+      "name": "Unit 2 - 环境",
+      "words": [
+        { "word": "climate", "phonetic": "/ˈklaɪmət/", "definition": "气候", "sentence": { "en": "Climate change is a global challenge.", "zh": "气候变化是一个全球性挑战。" } },
+        { "word": "conservation", "phonetic": "/ˌkɑːnsərˈveɪʃn/", "definition": "保护；保存", "sentence": { "en": "Wildlife conservation is essential for biodiversity.", "zh": "野生动物保护对生物多样性至关重要。" } },
+        { "word": "ecosystem", "phonetic": "/ˈiːkoʊsɪstəm/", "definition": "生态系统", "sentence": { "en": "Coral reefs are fragile ecosystems.", "zh": "珊瑚礁是脆弱的生态系统。" } },
+        { "word": "emission", "phonetic": "/ɪˈmɪʃn/", "definition": "排放", "sentence": { "en": "We must reduce carbon emissions.", "zh": "我们必须减少碳排放。" } },
+        { "word": "environment", "phonetic": "/ɪnˈvaɪrənmənt/", "definition": "环境", "sentence": { "en": "Protecting the environment is everyone's responsibility.", "zh": "保护环境是每个人的责任。" } },
+        { "word": "pollution", "phonetic": "/pəˈluːʃn/", "definition": "污染", "sentence": { "en": "Air pollution causes serious health problems.", "zh": "空气污染导致严重的健康问题。" } },
+        { "word": "renewable", "phonetic": "/rɪˈnuːəbl/", "definition": "可再生的", "sentence": { "en": "Solar energy is a renewable resource.", "zh": "太阳能是一种可再生资源。" } },
+        { "word": "resource", "phonetic": "/ˈriːsɔːrs/", "definition": "资源", "sentence": { "en": "Natural resources are limited.", "zh": "自然资源是有限的。" } },
+        { "word": "sustainable", "phonetic": "/səˈsteɪnəbl/", "definition": "可持续的", "sentence": { "en": "Sustainable development benefits future generations.", "zh": "可持续发展有利于后代。" } },
+        { "word": "species", "phonetic": "/ˈspiːʃiːz/", "definition": "物种", "sentence": { "en": "Many species are threatened with extinction.", "zh": "许多物种面临灭绝的威胁。" } }
+      ]
+    },
+    {
+      "name": "Unit 3 - 科技",
+      "words": [
+        { "word": "artificial", "phonetic": "/ˌɑːrtɪˈfɪʃl/", "definition": "人工的", "sentence": { "en": "Artificial intelligence is transforming industries.", "zh": "人工智能正在改变各行各业。" } },
+        { "word": "digital", "phonetic": "/ˈdɪdʒɪtl/", "definition": "数字的", "sentence": { "en": "The digital revolution has changed how we communicate.", "zh": "数字革命改变了我们的沟通方式。" } },
+        { "word": "innovation", "phonetic": "/ˌɪnəˈveɪʃn/", "definition": "创新", "sentence": { "en": "Innovation drives economic growth.", "zh": "创新推动经济增长。" } },
+        { "word": "technology", "phonetic": "/tekˈnɑːlədʒi/", "definition": "技术", "sentence": { "en": "Technology has made our lives more convenient.", "zh": "技术使我们的生活更加便捷。" } },
+        { "word": "automation", "phonetic": "/ˌɔːtəˈmeɪʃn/", "definition": "自动化", "sentence": { "en": "Automation may replace many jobs.", "zh": "自动化可能会取代许多工作。" } },
+        { "word": "device", "phonetic": "/dɪˈvaɪs/", "definition": "设备", "sentence": { "en": "Mobile devices are used by billions of people.", "zh": "数十亿人使用移动设备。" } },
+        { "word": "network", "phonetic": "/ˈnetwɜːrk/", "definition": "网络", "sentence": { "en": "Social networks connect people worldwide.", "zh": "社交网络连接了全球的人们。" } },
+        { "word": "software", "phonetic": "/ˈsɔːftwer/", "definition": "软件", "sentence": { "en": "The software needs to be updated regularly.", "zh": "软件需要定期更新。" } },
+        { "word": "virtual", "phonetic": "/ˈvɜːrtʃuəl/", "definition": "虚拟的", "sentence": { "en": "Virtual reality offers immersive experiences.", "zh": "虚拟现实提供沉浸式体验。" } },
+        { "word": "algorithm", "phonetic": "/ˈælɡərɪðəm/", "definition": "算法", "sentence": { "en": "Search engines use complex algorithms.", "zh": "搜索引擎使用复杂的算法。" } }
+      ]
+    },
+    {
+      "name": "Unit 4 - 健康",
+      "words": [
+        { "word": "chronic", "phonetic": "/ˈkrɑːnɪk/", "definition": "慢性的", "sentence": { "en": "Chronic diseases require long-term treatment.", "zh": "慢性病需要长期治疗。" } },
+        { "word": "diagnosis", "phonetic": "/ˌdaɪəɡˈnoʊsɪs/", "definition": "诊断", "sentence": { "en": "Early diagnosis can save lives.", "zh": "早期诊断可以拯救生命。" } },
+        { "word": "epidemic", "phonetic": "/ˌepɪˈdemɪk/", "definition": "流行病", "sentence": { "en": "The epidemic spread rapidly across the country.", "zh": "疫情在全国迅速蔓延。" } },
+        { "word": "nutrition", "phonetic": "/nuːˈtrɪʃn/", "definition": "营养", "sentence": { "en": "Good nutrition is essential for health.", "zh": "良好的营养对健康至关重要。" } },
+        { "word": "obesity", "phonetic": "/oʊˈbiːsəti/", "definition": "肥胖", "sentence": { "en": "Obesity is a growing concern worldwide.", "zh": "肥胖是全球日益关注的问题。" } },
+        { "word": "prevention", "phonetic": "/prɪˈvenʃn/", "definition": "预防", "sentence": { "en": "Prevention is better than cure.", "zh": "预防胜于治疗。" } },
+        { "word": "symptom", "phonetic": "/ˈsɪmptəm/", "definition": "症状", "sentence": { "en": "Fever is a common symptom of infection.", "zh": "发烧是感染的常见症状。" } },
+        { "word": "therapy", "phonetic": "/ˈθerəpi/", "definition": "治疗；疗法", "sentence": { "en": "Physical therapy can help recovery.", "zh": "物理治疗可以帮助恢复。" } },
+        { "word": "vaccine", "phonetic": "/vækˈsiːn/", "definition": "疫苗", "sentence": { "en": "Vaccines protect against infectious diseases.", "zh": "疫苗预防传染病。" } },
+        { "word": "wellness", "phonetic": "/ˈwelnəs/", "definition": "健康；安康", "sentence": { "en": "Mental wellness is as important as physical health.", "zh": "心理健康与身体健康同样重要。" } }
+      ]
+    },
+    {
+      "name": "Unit 5 - 教育",
+      "words": [
+        { "word": "academic", "phonetic": "/ˌækəˈdemɪk/", "definition": "学术的", "sentence": { "en": "Academic performance is not the only measure of success.", "zh": "学术成绩不是衡量成功的唯一标准。" } },
+        { "word": "curriculum", "phonetic": "/kəˈrɪkjələm/", "definition": "课程", "sentence": { "en": "The curriculum should be regularly updated.", "zh": "课程应该定期更新。" } },
+        { "word": "discipline", "phonetic": "/ˈdɪsəplɪn/", "definition": "学科；纪律", "sentence": { "en": "Biology is a fascinating discipline.", "zh": "生物学是一门引人入胜的学科。" } },
+        { "word": "literacy", "phonetic": "/ˈlɪtərəsi/", "definition": "识字能力；素养", "sentence": { "en": "Digital literacy is a vital skill today.", "zh": "数字素养是当今的一项重要技能。" } },
+        { "word": "methodology", "phonetic": "/ˌmeθəˈdɑːlədʒi/", "definition": "方法论", "sentence": { "en": "The research methodology must be rigorous.", "zh": "研究方法论必须严谨。" } },
+        { "word": "pedagogy", "phonetic": "/ˈpedəɡɑːdʒi/", "definition": "教育学", "sentence": { "en": "Modern pedagogy emphasizes student engagement.", "zh": "现代教育学强调学生参与。" } },
+        { "word": "scholarship", "phonetic": "/ˈskɑːlərʃɪp/", "definition": "奖学金；学问", "sentence": { "en": "She received a scholarship to study abroad.", "zh": "她获得了出国留学的奖学金。" } },
+        { "word": "seminar", "phonetic": "/ˈsemɪnɑːr/", "definition": "研讨会", "sentence": { "en": "The professor organized a seminar on climate change.", "zh": "教授组织了一场关于气候变化的研讨会。" } },
+        { "word": "tuition", "phonetic": "/tuːˈɪʃn/", "definition": "学费", "sentence": { "en": "University tuition has increased significantly.", "zh": "大学学费大幅上涨。" } },
+        { "word": "undergraduate", "phonetic": "/ˌʌndərˈɡrædʒuət/", "definition": "本科生", "sentence": { "en": "Undergraduate students must complete core courses.", "zh": "本科生必须完成核心课程。" } }
+      ]
+    },
+    {
+      "name": "Unit 6 - 经济",
+      "words": [
+        { "word": "budget", "phonetic": "/ˈbʌdʒɪt/", "definition": "预算", "sentence": { "en": "The government announced a new budget plan.", "zh": "政府宣布了新的预算计划。" } },
+        { "word": "commodity", "phonetic": "/kəˈmɑːdəti/", "definition": "商品", "sentence": { "en": "Oil is a valuable commodity.", "zh": "石油是一种有价值的商品。" } },
+        { "word": "consumption", "phonetic": "/kənˈsʌmpʃn/", "definition": "消费", "sentence": { "en": "Energy consumption continues to rise.", "zh": "能源消费持续上升。" } },
+        { "word": "inflation", "phonetic": "/ɪnˈfleɪʃn/", "definition": "通货膨胀", "sentence": { "en": "Inflation affects the cost of living.", "zh": "通货膨胀影响生活成本。" } },
+        { "word": "investment", "phonetic": "/ɪnˈvestmənt/", "definition": "投资", "sentence": { "en": "Foreign investment boosts the economy.", "zh": "外国投资促进经济发展。" } },
+        { "word": "revenue", "phonetic": "/ˈrevənuː/", "definition": "收入；税收", "sentence": { "en": "The company reported record revenue this year.", "zh": "公司报告了今年创纪录的收入。" } },
+        { "word": "subsidy", "phonetic": "/ˈsʌbsədi/", "definition": "补贴", "sentence": { "en": "Agricultural subsidies help farmers.", "zh": "农业补贴帮助农民。" } },
+        { "word": "tariff", "phonetic": "/ˈtærɪf/", "definition": "关税", "sentence": { "en": "Trade tariffs can lead to economic disputes.", "zh": "贸易关税可能导致经济争端。" } },
+        { "word": "unemployment", "phonetic": "/ˌʌnɪmˈplɔɪmənt/", "definition": "失业", "sentence": { "en": "The unemployment rate dropped last quarter.", "zh": "上季度失业率下降了。" } },
+        { "word": "deficit", "phonetic": "/ˈdefɪsɪt/", "definition": "赤字；不足", "sentence": { "en": "The country faces a large trade deficit.", "zh": "该国面临巨大的贸易赤字。" } }
+      ]
+    },
+    {
+      "name": "Unit 7 - 社会",
+      "words": [
+        { "word": "community", "phonetic": "/kəˈmjuːnəti/", "definition": "社区", "sentence": { "en": "A strong community supports its members.", "zh": "一个强大的社区支持其成员。" } },
+        { "word": "culture", "phonetic": "/ˈkʌltʃər/", "definition": "文化", "sentence": { "en": "Culture shapes our values and beliefs.", "zh": "文化塑造我们的价值观和信仰。" } },
+        { "word": "discrimination", "phonetic": "/dɪˌskrɪmɪˈneɪʃn/", "definition": "歧视", "sentence": { "en": "Discrimination based on gender is unacceptable.", "zh": "基于性别的歧视是不可接受的。" } },
+        { "word": "diversity", "phonetic": "/daɪˈvɜːrsəti/", "definition": "多样性", "sentence": { "en": "Cultural diversity enriches society.", "zh": "文化多样性丰富了社会。" } },
+        { "word": "equality", "phonetic": "/ɪˈkwɑːləti/", "definition": "平等", "sentence": { "en": "Gender equality remains an important goal.", "zh": "性别平等仍然是一个重要目标。" } },
+        { "word": "identity", "phonetic": "/aɪˈdentəti/", "definition": "身份；认同", "sentence": { "en": "Cultural identity is important to many people.", "zh": "文化认同对许多人来说很重要。" } },
+        { "word": "immigration", "phonetic": "/ˌɪmɪˈɡreɪʃn/", "definition": "移民", "sentence": { "en": "Immigration policies vary between countries.", "zh": "各国的移民政策各不相同。" } },
+        { "word": "inequality", "phonetic": "/ˌɪnɪˈkwɑːləti/", "definition": "不平等", "sentence": { "en": "Income inequality is a growing concern.", "zh": "收入不平等是一个日益关注的问题。" } },
+        { "word": "poverty", "phonetic": "/ˈpɑːvərti/", "definition": "贫困", "sentence": { "en": "Poverty affects millions of people globally.", "zh": "贫困影响着全球数百万人。" } },
+        { "word": "welfare", "phonetic": "/ˈwelfer/", "definition": "福利", "sentence": { "en": "Social welfare programs support vulnerable groups.", "zh": "社会福利项目支持弱势群体。" } }
+      ]
+    },
+    {
+      "name": "Unit 8 - 科学",
+      "words": [
+        { "word": "experiment", "phonetic": "/ɪkˈsperɪmənt/", "definition": "实验", "sentence": { "en": "The experiment confirmed the hypothesis.", "zh": "实验证实了假设。" } },
+        { "word": "hypothesis", "phonetic": "/haɪˈpɑːθəsɪs/", "definition": "假设", "sentence": { "en": "The scientist proposed a new hypothesis.", "zh": "科学家提出了一个新假设。" } },
+        { "word": "phenomenon", "phonetic": "/fɪˈnɑːmɪnən/", "definition": "现象", "sentence": { "en": "Global warming is a well-documented phenomenon.", "zh": "全球变暖是一个有据可查的现象。" } },
+        { "word": "specimen", "phonetic": "/ˈspesɪmən/", "definition": "标本；样本", "sentence": { "en": "The museum has rare fossil specimens.", "zh": "博物馆有珍贵的化石标本。" } },
+        { "word": "observation", "phonetic": "/ˌɑːbzərˈveɪʃn/", "definition": "观察", "sentence": { "en": "Careful observation is key to scientific discovery.", "zh": "仔细观察是科学发现的关键。" } },
+        { "word": "molecular", "phonetic": "/məˈlekjələr/", "definition": "分子的", "sentence": { "en": "Molecular biology studies cell structures.", "zh": "分子生物学研究细胞结构。" } },
+        { "word": "catalyst", "phonetic": "/ˈkætəlɪst/", "definition": "催化剂", "sentence": { "en": "Education can be a catalyst for change.", "zh": "教育可以成为变革的催化剂。" } },
+        { "word": "correlation", "phonetic": "/ˌkɔːrəˈleɪʃn/", "definition": "相关性", "sentence": { "en": "There is a correlation between exercise and health.", "zh": "运动与健康之间存在相关性。" } },
+        { "word": "variable", "phonetic": "/ˈveriəbl/", "definition": "变量", "sentence": { "en": "Control all variables except the one being tested.", "zh": "控制除被测试变量外的所有变量。" } },
+        { "word": "synthesis", "phonetic": "/ˈsɪnθəsɪs/", "definition": "合成；综合", "sentence": { "en": "The synthesis of different ideas leads to innovation.", "zh": "不同想法的综合可以带来创新。" } }
+      ]
+    },
+    {
+      "name": "Unit 9 - 文化与艺术",
+      "words": [
+        { "word": "aesthetic", "phonetic": "/esˈθetɪk/", "definition": "审美的", "sentence": { "en": "The building has great aesthetic value.", "zh": "这座建筑具有很高的审美价值。" } },
+        { "word": "contemporary", "phonetic": "/kənˈtempəreri/", "definition": "当代的", "sentence": { "en": "Contemporary art challenges traditional boundaries.", "zh": "当代艺术挑战传统界限。" } },
+        { "word": "heritage", "phonetic": "/ˈherɪtɪdʒ/", "definition": "遗产", "sentence": { "en": "We must preserve our cultural heritage.", "zh": "我们必须保护我们的文化遗产。" } },
+        { "word": "indigenous", "phonetic": "/ɪnˈdɪdʒənəs/", "definition": "本土的；土著的", "sentence": { "en": "Indigenous cultures offer unique perspectives.", "zh": "土著文化提供独特的视角。" } },
+        { "word": "literature", "phonetic": "/ˈlɪtərətʃər/", "definition": "文学", "sentence": { "en": "Classic literature remains relevant today.", "zh": "经典文学至今仍然具有现实意义。" } },
+        { "word": "narrative", "phonetic": "/ˈnærətɪv/", "definition": "叙事；叙述", "sentence": { "en": "The film presents a powerful narrative.", "zh": "这部电影呈现了一个有力的叙事。" } },
+        { "word": "perspective", "phonetic": "/pərˈspektɪv/", "definition": "视角；观点", "sentence": { "en": "Different perspectives lead to better decisions.", "zh": "不同的视角带来更好的决策。" } },
+        { "word": "philosophy", "phonetic": "/fɪˈlɑːsəfi/", "definition": "哲学", "sentence": { "en": "Eastern philosophy emphasizes harmony with nature.", "zh": "东方哲学强调与自然的和谐。" } },
+        { "word": "tradition", "phonetic": "/trəˈdɪʃn/", "definition": "传统", "sentence": { "en": "Traditions are passed down through generations.", "zh": "传统代代相传。" } },
+        { "word": "symbolism", "phonetic": "/ˈsɪmbəlɪzəm/", "definition": "象征主义", "sentence": { "en": "Symbolism is widely used in poetry.", "zh": "象征主义在诗歌中被广泛使用。" } }
+      ]
+    },
+    {
+      "name": "Unit 10 - 交流与媒体",
+      "words": [
+        { "word": "broadcast", "phonetic": "/ˈbrɔːdkæst/", "definition": "广播；播放", "sentence": { "en": "The event was broadcast live on television.", "zh": "该活动在电视上进行了现场直播。" } },
+        { "word": "censorship", "phonetic": "/ˈsensərʃɪp/", "definition": "审查制度", "sentence": { "en": "Censorship limits freedom of expression.", "zh": "审查制度限制了言论自由。" } },
+        { "word": "circulation", "phonetic": "/ˌsɜːrkjəˈleɪʃn/", "definition": "流通；发行量", "sentence": { "en": "The newspaper has a large circulation.", "zh": "这份报纸发行量很大。" } },
+        { "word": "correspondence", "phonetic": "/ˌkɔːrəˈspɑːndəns/", "definition": "通信；信件", "sentence": { "en": "Business correspondence should be professional.", "zh": "商务信函应该专业。" } },
+        { "word": "journalism", "phonetic": "/ˈdʒɜːrnəlɪzəm/", "definition": "新闻业", "sentence": { "en": "Investigative journalism reveals hidden truths.", "zh": "调查性新闻揭示隐藏的真相。" } },
+        { "word": "media", "phonetic": "/ˈmiːdiə/", "definition": "媒体", "sentence": { "en": "Social media has transformed communication.", "zh": "社交媒体改变了沟通方式。" } },
+        { "word": "propaganda", "phonetic": "/ˌprɑːpəˈɡændə/", "definition": "宣传", "sentence": { "en": "Propaganda can manipulate public opinion.", "zh": "宣传可以操纵公众舆论。" } },
+        { "word": "publication", "phonetic": "/ˌpʌblɪˈkeɪʃn/", "definition": "出版物；发表", "sentence": { "en": "The publication of the report caused controversy.", "zh": "报告的发表引起了争议。" } },
+        { "word": "rhetoric", "phonetic": "/ˈretərɪk/", "definition": "修辞；花言巧语", "sentence": { "en": "Political rhetoric often oversimplifies issues.", "zh": "政治修辞常常过度简化问题。" } },
+        { "word": "telecommunication", "phonetic": "/ˌtelɪkəˌmjuːnɪˈkeɪʃn/", "definition": "电信", "sentence": { "en": "Telecommunication technology connects the world.", "zh": "电信技术连接了世界。" } }
+      ]
+    }
+  ]
+}
