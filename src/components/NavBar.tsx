@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { signOut, useSession } from "next-auth/react";
+import XPDisplay from "./XPDisplay";
+import StreakBadge from "./StreakBadge";
 
 const navItems = [
   { href: "/", label: "首页" },
@@ -15,6 +18,20 @@ const navItems = [
 export default function NavBar() {
   const pathname = usePathname();
   const { data: session } = useSession();
+  const [xp, setXp] = useState(0);
+  const [streak, setStreak] = useState(0);
+
+  useEffect(() => {
+    if (session) {
+      fetch("/api/user/profile")
+        .then((r) => r.json())
+        .then((d) => {
+          setXp(d.xp ?? 0);
+          setStreak(d.streakDays ?? 0);
+        })
+        .catch(() => {});
+    }
+  }, [session]);
 
   if (!session) return null;
 
@@ -41,7 +58,9 @@ export default function NavBar() {
           );
         })}
       </div>
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-4">
+        <StreakBadge days={streak} />
+        <XPDisplay xp={xp} />
         <span className="text-sm text-gray-500">
           {session.user?.name || session.user?.email}
         </span>
