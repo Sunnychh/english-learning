@@ -1,0 +1,356 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// 枚举类型
+// ============================================================
+
+enum UserLevel {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+enum WordStatus {
+  NEW
+  LEARNING
+  MASTERED
+}
+
+enum SentenceSource {
+  PRESET
+  AI_GENERATED
+}
+
+enum UnitType {
+  LEARNING
+  BOSS
+}
+
+enum MistakeType {
+  SPELLING
+  LISTENING
+  TRANSLATION
+}
+
+enum StudySessionType {
+  LEARNING
+  DICTATION
+  TRANSLATION
+}
+
+enum StudySessionStatus {
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum ArticleSource {
+  AI_STORY
+  AI_ARTICLE
+  EXTERNAL_EXCERPT
+}
+
+// ============================================================
+// 用户
+// ============================================================
+
+model User {
+  id                  String    @id @default(cuid())
+  email               String    @unique
+  passwordHash        String
+  name                String?
+  avatarUrl           String?
+  level               UserLevel @default(BEGINNER)
+  xp                  Int       @default(0)
+  streakDays          Int       @default(0)
+  lastActiveDate      DateTime?
+  assessmentCompleted Boolean   @default(false)
+  settings            Json      @default("{}")
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  userWordLists    UserWordList[]
+  unitProgress     UnitProgress[]
+  learningProgress LearningProgress[]
+  studySessions    StudySession[]
+  testResults      TestResult[]
+  mistakes         Mistake[]
+  wordLists        WordList[]
+}
+
+// ============================================================
+// 词表
+// ============================================================
+
+model WordList {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  isBuiltin   Boolean  @default(false)
+  createdById String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy     User?          @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  units         Unit[]
+  words         Word[]
+  userWordLists UserWordList[]
+}
+
+// ============================================================
+// 用户-词表关联（引用，不拷贝）
+// ============================================================
+
+model UserWordList {
+  id         String   @id @default(cuid())
+  userId     String
+  wordListId String
+  addedAt    DateTime @default(now())
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wordList WordList @relation(fields: [wordListId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, wordListId])
+}
+
+// ============================================================
+// 单元
+// ============================================================
+
+model Unit {
+  id         String   @id @default(cuid())
+  wordListId String
+  name       String
+  order      Int
+  type       UnitType @default(LEARNING)
+
+  wordList      WordList        @relation(fields: [wordListId], references: [id], onDelete: Cascade)
+  unitWords     UnitWord[]
+  unitProgress  UnitProgress[]
+  testResults   TestResult[]
+  studySessions StudySession[]
+  bossScopes    BossUnitScope[] @relation("BossUnit")
+  coveredByBoss BossUnitScope[] @relation("LearningUnit")
+}
+
+// ============================================================
+// 单元-单词关联（多对多）
+// ============================================================
+
+model UnitWord {
+  id     String @id @default(cuid())
+  unitId String
+  wordId String
+  order  Int
+
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([unitId, wordId])
+  @@index([unitId, order])
+}
+
+// ============================================================
+// Boss 关覆盖范围
+// ============================================================
+
+model BossUnitScope {
+  id             String @id @default(cuid())
+  bossUnitId     String
+  learningUnitId String
+
+  bossUnit     Unit @relation("BossUnit", fields: [bossUnitId], references: [id], onDelete: Cascade)
+  learningUnit Unit @relation("LearningUnit", fields: [learningUnitId], references: [id], onDelete: Cascade)
+
+  @@unique([bossUnitId, learningUnitId])
+}
+
+// ============================================================
+// 单词（属于词表，通过 UnitWord 关联单元）
+// ============================================================
+
+model Word {
+  id         String  @id @default(cuid())
+  wordListId String
+  word       String
+  phonetic   String?
+  definition String
+
+  wordList         WordList           @relation(fields: [wordListId], references: [id], onDelete: Cascade)
+  unitWords        UnitWord[]
+  sentences        Sentence[]
+  learningProgress LearningProgress[]
+  mistakes         Mistake[]
+  articleWords     ArticleWord[]
+
+  @@index([wordListId])
+  @@index([word])
+}
+
+// ============================================================
+// 例句
+// ============================================================
+
+model Sentence {
+  id                String         @id @default(cuid())
+  wordId            String
+  english           String
+  chinese           String
+  source            SentenceSource @default(PRESET)
+  generatedForLevel UserLevel?
+
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@index([wordId])
+}
+
+// ============================================================
+// 用户-单元进度（解锁 + 星级）
+// ============================================================
+
+model UnitProgress {
+  id                   String    @id @default(cuid())
+  userId               String
+  unitId               String
+  learningCompleted    Boolean   @default(false)
+  dictationStars       Int       @default(0)
+  translationStars     Int       @default(0)
+  bestDictationScore   Int       @default(0)
+  bestTranslationScore Int       @default(0)
+  completedAt          DateTime?
+  updatedAt            DateTime  @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, unitId])
+}
+
+// ============================================================
+// 用户-单词学习进度（SM-2 算法）
+// ============================================================
+
+model LearningProgress {
+  id             String     @id @default(cuid())
+  userId         String
+  wordId         String
+  status         WordStatus @default(NEW)
+  easeFactor     Float      @default(2.5)
+  interval       Int        @default(0)
+  repetitions    Int        @default(0)
+  lastReviewedAt DateTime?
+  nextReviewAt   DateTime?
+  createdAt      DateTime   @default(now())
+  updatedAt      DateTime   @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, wordId])
+  @@index([userId, nextReviewAt])
+  @@index([userId, status])
+}
+
+// ============================================================
+// 学习会话（动态分组）
+// ============================================================
+
+model StudySession {
+  id           String             @id @default(cuid())
+  userId       String
+  unitId       String
+  type         StudySessionType
+  status       StudySessionStatus @default(IN_PROGRESS)
+  wordIds      Json
+  currentIndex Int                @default(0)
+  startedAt    DateTime           @default(now())
+  completedAt  DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+}
+
+// ============================================================
+// 测试记录
+// ============================================================
+
+model TestResult {
+  id        String   @id @default(cuid())
+  userId    String
+  unitId    String
+  type      String
+  score     Int
+  total     Int
+  maxCombo  Int      @default(0)
+  xpEarned  Int      @default(0)
+  duration  Int?
+  details   Json     @default("[]")
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+// ============================================================
+// 错题本
+// ============================================================
+
+model Mistake {
+  id                 String      @id @default(cuid())
+  userId             String
+  wordId             String
+  type               MistakeType
+  wrongAnswer        String
+  correctAnswer      String
+  errorCount         Int         @default(1)
+  consecutiveCorrect Int         @default(0)
+  isResolved         Boolean     @default(false)
+  createdAt          DateTime    @default(now())
+  updatedAt          DateTime    @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  word Word @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, wordId, type])
+  @@index([userId, isResolved])
+}
+
+// ============================================================
+// 文章（Phase 2 预留）
+// ============================================================
+
+model Article {
+  id             String        @id @default(cuid())
+  unitId         String?
+  title          String
+  content        String        @db.Text
+  contentChinese String?       @db.Text
+  source         ArticleSource
+  sourceUrl      String?
+  difficulty     UserLevel
+  createdAt      DateTime      @default(now())
+
+  articleWords ArticleWord[]
+}
+
+model ArticleWord {
+  id        String @id @default(cuid())
+  articleId String
+  wordId    String
+  position  Int
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  word    Word    @relation(fields: [wordId], references: [id], onDelete: Cascade)
+
+  @@index([articleId])
+}
