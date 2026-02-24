@@ -35,7 +35,8 @@ export default function DictationFillBlank({
 
   useEffect(() => {
     if (current) {
-      speak(current.sentence.english);
+      const timer = setTimeout(() => speak(current.sentence.english), 300);
+      return () => clearTimeout(timer);
     }
   }, [currentIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -86,12 +87,20 @@ export default function DictationFillBlank({
         <p className="text-lg leading-relaxed text-center">{sentenceWithBlank}</p>
       </div>
 
-      <button
-        onClick={() => speak(current.sentence.english)}
-        className="mb-6 flex items-center gap-2 rounded-full bg-[#1CB0F6] px-6 py-3 text-white hover:bg-[#1A9FE0]"
-      >
-        🔊 播放句子
-      </button>
+      <div className="flex gap-2 mb-6">
+        <button
+          onClick={() => speak(current.sentence.english)}
+          className="flex items-center gap-2 rounded-full bg-[#1CB0F6] px-6 py-3 text-white hover:bg-[#1A9FE0]"
+        >
+          🔊 正常速度
+        </button>
+        <button
+          onClick={() => speak(current.sentence.english, 0.6)}
+          className="flex items-center gap-2 rounded-full bg-[#1CB0F6]/70 px-5 py-3 text-white hover:bg-[#1CB0F6]/80"
+        >
+          🐢 慢速
+        </button>
+      </div>
 
       {feedback === null ? (
         <form

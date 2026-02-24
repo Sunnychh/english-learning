@@ -63,7 +63,7 @@ export default function SentencePlayer({
       </div>
 
       {/* 控制按钮 */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-2 flex-wrap">
         <button
           onClick={handlePlay}
           className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
@@ -73,6 +73,17 @@ export default function SentencePlayer({
           }`}
         >
           {speaking ? "⏹ 停止" : "▶ 播放"}
+        </button>
+
+        <button
+          onClick={() => {
+            stop();
+            reset();
+            speak(english, 0.6);
+          }}
+          className="rounded-lg bg-[#58CC02]/70 px-3 py-2 text-sm font-medium text-white hover:bg-[#58CC02]/80"
+        >
+          🐢 慢速
         </button>
 
         <button

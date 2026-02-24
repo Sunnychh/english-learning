@@ -22,12 +22,14 @@ export default function DictationWord({ words, onComplete }: DictationWordProps)
   const [results, setResults] = useState<Array<{ wordId: string; correct: boolean; answer: string }>>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { speak } = useTTS({ rate: 0.8 });
+  const { speak } = useTTS({ rate: 0.85 });
   const currentWord = words[currentIndex];
 
   useEffect(() => {
     if (currentWord) {
-      speak(currentWord.word);
+      // 延迟播放，确保语音已加载
+      const timer = setTimeout(() => speak(currentWord.word), 300);
+      return () => clearTimeout(timer);
     }
   }, [currentIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -74,12 +76,20 @@ export default function DictationWord({ words, onComplete }: DictationWordProps)
 
       <p className="text-sm text-gray-400 mb-2">{currentWord.definition}</p>
 
-      <button
-        onClick={() => speak(currentWord.word)}
-        className="mb-6 flex items-center gap-2 rounded-full bg-[#1CB0F6] px-6 py-3 text-white hover:bg-[#1A9FE0]"
-      >
-        🔊 再听一次
-      </button>
+      <div className="flex gap-2 mb-6">
+        <button
+          onClick={() => speak(currentWord.word)}
+          className="flex items-center gap-2 rounded-full bg-[#1CB0F6] px-6 py-3 text-white hover:bg-[#1A9FE0]"
+        >
+          🔊 正常速度
+        </button>
+        <button
+          onClick={() => speak(currentWord.word, 0.6)}
+          className="flex items-center gap-2 rounded-full bg-[#1CB0F6]/70 px-5 py-3 text-white hover:bg-[#1CB0F6]/80"
+        >
+          🐢 慢速
+        </button>
+      </div>
 
       {feedback === null ? (
         <form
