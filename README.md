@@ -10,16 +10,33 @@
 
 ## 本地开发
 
-**要求：** Node.js ≥ 20.9
+**要求：** Node.js ≥ 20.9、Docker Desktop（用于自动起数据库，可选）
+
+### 一键配置（推荐）
+
+只需准备火山引擎 **`VOLCENGINE_API_KEY`** 与 **`VOLCENGINE_MODEL_ID`**，其余由脚本生成：
+
+```bash
+chmod +x scripts/setup.sh
+export VOLCENGINE_API_KEY="你的 Key"
+export VOLCENGINE_MODEL_ID="你的 Endpoint ID"
+./scripts/setup.sh
+npm run dev
+```
+
+- **AI 代理**：请先读 [`AGENTS.md`](AGENTS.md) 与 [`docs/AI-SETUP.md`](docs/AI-SETUP.md)
+- 快速冒烟（不导入 COCA 词表）：`SKIP_SEED=1 ./scripts/setup.sh`
+- 已有 PostgreSQL：`USE_DOCKER_DB=0 DATABASE_URL='...' ./scripts/setup.sh --skip-docker`
+
+### 手动配置
 
 ```bash
 npm install
 cp .env.example .env
-# 编辑 .env：DATABASE_URL、NEXTAUTH_SECRET、NEXTAUTH_URL、VOLCENGINE_*
-
+# 编辑 .env 后：
+npx prisma generate
 npx prisma migrate deploy
 npx tsx prisma/seed.ts
-
 npm run dev
 ```
 
