@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
+import { PenLine, Star } from "lucide-react";
 import TranslationChallenge from "@/components/review/TranslationChallenge";
 import TranslationResult from "@/components/review/TranslationResult";
 import { scoreTranslation, TranslationScoreResult } from "@/lib/translation-scorer";
@@ -131,7 +132,7 @@ export default function ReviewPage() {
   if (items.length === 0) {
     return (
       <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-        <div className="text-4xl mb-3">📝</div>
+        <div className="flex justify-center mb-3"><PenLine className="w-10 h-10 text-gray-400" /></div>
         <p className="text-gray-500">请先完成学习再进行翻译复习</p>
       </div>
     );
@@ -145,8 +146,13 @@ export default function ReviewPage() {
 
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center">
-        <div className="text-5xl mb-4">
-          {"★".repeat(stars)}{"☆".repeat(3 - stars)}
+        <div className="flex gap-1 justify-center mb-4">
+          {Array.from({ length: 3 }, (_, i) => (
+            <Star
+              key={i}
+              className={`w-12 h-12 text-[#FF9600] ${i < stars ? "fill-current" : ""}`}
+            />
+          ))}
         </div>
         <h2 className="text-2xl font-bold mb-2">翻译复习完成！</h2>
         <p className="text-lg text-gray-600 mb-1">

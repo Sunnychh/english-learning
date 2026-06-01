@@ -1,5 +1,7 @@
 "use client";
 
+import { Star } from "lucide-react";
+
 interface TestRecord {
   id: string;
   type: string;
@@ -65,9 +67,13 @@ export default function RecentActivity({ tests }: RecentActivityProps) {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#FF9600]">
-                  {"★".repeat(stars)}
-                  {"☆".repeat(3 - stars)}
+                <span className="flex text-[#FF9600]">
+                  {Array.from({ length: 3 }, (_, i) => (
+                    <Star
+                      key={i}
+                      className={`w-3.5 h-3.5 ${i < stars ? "fill-current" : ""}`}
+                    />
+                  ))}
                 </span>
                 <span className="text-xs text-gray-500">
                   {test.score}/{test.total}

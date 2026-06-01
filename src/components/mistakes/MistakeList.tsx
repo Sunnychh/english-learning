@@ -1,5 +1,7 @@
 "use client";
 
+import { PartyPopper } from "lucide-react";
+
 interface MistakeItem {
   id: string;
   type: string;
@@ -35,7 +37,7 @@ export default function MistakeList({ mistakes, onPractice }: MistakeListProps) 
   if (mistakes.length === 0) {
     return (
       <div className="text-center py-16">
-        <div className="text-4xl mb-3">🎉</div>
+        <div className="flex justify-center mb-3"><PartyPopper className="w-10 h-10 text-[#FF9600]" /></div>
         <p className="text-gray-500">没有错题，继续保持！</p>
       </div>
     );

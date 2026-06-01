@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Volume2, Turtle } from "lucide-react";
 import { useTTS } from "@/hooks/useTTS";
 import { compareSentence, normalizeText } from "@/lib/text-comparison";
 
@@ -25,15 +26,15 @@ export default function DictationSentence({
   const [currentResult, setCurrentResult] = useState<ReturnType<typeof compareSentence> | null>(null);
   const [results, setResults] = useState<Array<{ wordId: string; correct: boolean; answer: string; score: number; total: number }>>([]);
 
-  const { speak } = useTTS({ rate: 0.8 });
+  const { speak, ready } = useTTS({ rate: 0.8 });
   const current = items[currentIndex];
 
   useEffect(() => {
-    if (current) {
+    if (current && ready) {
       const timer = setTimeout(() => speak(current.sentence.english), 300);
       return () => clearTimeout(timer);
     }
-  }, [currentIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentIndex, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleSubmit = () => {
     if (!input.trim()) return;
@@ -120,13 +121,13 @@ export default function DictationSentence({
           onClick={() => speak(current.sentence.english)}
           className="flex items-center gap-2 rounded-full bg-[#FF9600] px-6 py-3 text-white hover:bg-[#E68600]"
         >
-          🔊 正常速度
+          <Volume2 className="w-5 h-5" /> 正常速度
         </button>
         <button
           onClick={() => speak(current.sentence.english, 0.55)}
           className="flex items-center gap-2 rounded-full bg-[#FF9600]/70 px-5 py-3 text-white hover:bg-[#FF9600]/80"
         >
-          🐢 慢速
+          <Turtle className="w-5 h-5" /> 慢速
         </button>
       </div>
 

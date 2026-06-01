@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { Volume2, Turtle, Check, X } from "lucide-react";
 import { useTTS } from "@/hooks/useTTS";
 import { compareWords } from "@/lib/text-comparison";
 
@@ -22,16 +23,15 @@ export default function DictationWord({ words, onComplete }: DictationWordProps)
   const [results, setResults] = useState<Array<{ wordId: string; correct: boolean; answer: string }>>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const { speak } = useTTS({ rate: 0.85 });
+  const { speak, ready } = useTTS({ rate: 0.85 });
   const currentWord = words[currentIndex];
 
   useEffect(() => {
-    if (currentWord) {
-      // 延迟播放，确保语音已加载
+    if (currentWord && ready) {
       const timer = setTimeout(() => speak(currentWord.word), 300);
       return () => clearTimeout(timer);
     }
-  }, [currentIndex]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [currentIndex, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (feedback) {
@@ -81,13 +81,13 @@ export default function DictationWord({ words, onComplete }: DictationWordProps)
           onClick={() => speak(currentWord.word)}
           className="flex items-center gap-2 rounded-full bg-[#1CB0F6] px-6 py-3 text-white hover:bg-[#1A9FE0]"
         >
-          🔊 正常速度
+          <Volume2 className="w-5 h-5" /> 正常速度
         </button>
         <button
           onClick={() => speak(currentWord.word, 0.6)}
           className="flex items-center gap-2 rounded-full bg-[#1CB0F6]/70 px-5 py-3 text-white hover:bg-[#1CB0F6]/80"
         >
-          🐢 慢速
+          <Turtle className="w-5 h-5" /> 慢速
         </button>
       </div>
 
@@ -119,12 +119,12 @@ export default function DictationWord({ words, onComplete }: DictationWordProps)
         <div className="text-center">
           {feedback === "correct" ? (
             <div className="text-[#58CC02]">
-              <div className="text-4xl mb-2">✓</div>
+              <div className="flex justify-center mb-2"><Check className="w-10 h-10" /></div>
               <p className="text-lg font-bold">正确！</p>
             </div>
           ) : (
             <div className="text-[#FF4B4B]">
-              <div className="text-4xl mb-2">✗</div>
+              <div className="flex justify-center mb-2"><X className="w-10 h-10" /></div>
               <p className="text-lg font-bold mb-1">正确答案</p>
               <p className="text-2xl font-bold text-gray-900">
                 {currentWord.word}

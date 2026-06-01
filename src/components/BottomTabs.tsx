@@ -3,13 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession } from "next-auth/react";
+import { Home, BookOpen, ClipboardList, RefreshCw, Settings, type LucideIcon } from "lucide-react";
 
-const tabs = [
-  { href: "/", label: "首页", icon: "🏠" },
-  { href: "/wordlists", label: "学习", icon: "📖" },
-  { href: "/mistakes", label: "错题", icon: "📝" },
-  { href: "/daily-review", label: "复习", icon: "🔄" },
-  { href: "/settings", label: "设置", icon: "⚙️" },
+interface Tab {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+}
+
+const tabs: Tab[] = [
+  { href: "/", label: "首页", icon: Home },
+  { href: "/wordlists", label: "学习", icon: BookOpen },
+  { href: "/mistakes", label: "错题", icon: ClipboardList },
+  { href: "/daily-review", label: "复习", icon: RefreshCw },
+  { href: "/settings", label: "设置", icon: Settings },
 ];
 
 export default function BottomTabs() {
@@ -22,6 +29,7 @@ export default function BottomTabs() {
     <nav className="fixed bottom-0 left-0 right-0 z-50 flex md:hidden border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)]">
       {tabs.map((tab) => {
         const isActive = pathname === tab.href;
+        const Icon = tab.icon;
         return (
           <Link
             key={tab.href}
@@ -30,7 +38,7 @@ export default function BottomTabs() {
               isActive ? "text-[#58CC02]" : "text-gray-400"
             }`}
           >
-            <span className="text-xl">{tab.icon}</span>
+            <Icon className="w-5 h-5" />
             <span className="font-medium">{tab.label}</span>
           </Link>
         );

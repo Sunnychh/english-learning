@@ -354,3 +354,15 @@ model ArticleWord {
 
   @@index([articleId])
 }
+
+// ============================================================
+// 词义缓存（非 COCA 词表中的单词，AI 生成释义后缓存）
+// ============================================================
+
+model DictionaryCache {
+  id         String   @id @default(cuid())
+  word       String   @unique
+  phonetic   String?
+  definition String
+  createdAt  DateTime @default(now())
+}

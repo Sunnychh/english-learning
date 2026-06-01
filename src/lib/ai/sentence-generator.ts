@@ -2,13 +2,13 @@ import { chatCompletion } from "./volcengine";
 
 type Level = "BEGINNER" | "INTERMEDIATE" | "ADVANCED";
 
-const levelPrompts: Record<Level, string> = {
+const levelConstraints: Record<Level, string> = {
   BEGINNER:
-    "Generate a simple English sentence (8-12 words) using the given word. Use basic grammar and common vocabulary.",
+    "Use simple grammar (SVO structure) and common everyday vocabulary. Keep the sentence 6-10 words.",
   INTERMEDIATE:
-    "Generate a compound or complex English sentence (12-18 words) using the given word. Include subordinate clauses or phrasal structures.",
+    "Use compound or complex sentences with subordinate clauses. Keep the sentence 8-14 words.",
   ADVANCED:
-    "Generate a sophisticated English sentence (15-25 words) using the given word. Use academic or formal style with complex structures.",
+    "Use sophisticated, academic-style language with complex structures. Keep the sentence 10-18 words.",
 };
 
 interface GeneratedSentence {
@@ -21,60 +21,34 @@ export async function generateSentence(
   definition: string,
   level: Level
 ): Promise<GeneratedSentence> {
-  const prompt = levelPrompts[level];
+  const constraint = levelConstraints[level];
 
-  try {
-    const response = await chatCompletion([
-      {
-        role: "system",
-        content: `You are an English teacher. ${prompt}
-Return ONLY a JSON object with "english" and "chinese" fields. The "chinese" field should be the Chinese translation of the English sentence.
-Example: {"english": "The cat sits on the mat.", "chinese": "猫坐在垫子上。"}`,
-      },
-      {
-        role: "user",
-        content: `Word: "${word}" (meaning: ${definition})`,
-      },
-    ]);
+  const response = await chatCompletion([
+    {
+      role: "system",
+      content: `You are an English example-sentence generator for Chinese learners.
 
-    // 尝试解析 JSON
-    const jsonMatch = response.match(/\{[\s\S]*\}/);
-    if (jsonMatch) {
-      const parsed = JSON.parse(jsonMatch[0]);
-      if (parsed.english && parsed.chinese) {
-        return parsed;
-      }
+Rules:
+1. The sentence MUST use the word "${word}" with the meaning "${definition}". The word must appear naturally in context demonstrating its actual meaning — NOT in a meta-reference like "the word X means..." or "can you use X".
+2. ${constraint}
+3. The sentence should depict a realistic, vivid scenario so the learner can infer the word's meaning from context.
+4. Return ONLY a JSON object: {"english": "...", "chinese": "..."}
+   - "english": the example sentence
+   - "chinese": natural Chinese translation`,
+    },
+    {
+      role: "user",
+      content: `Generate an example sentence for: ${word} (${definition})`,
+    },
+  ]);
+
+  const jsonMatch = response.match(/\{[\s\S]*\}/);
+  if (jsonMatch) {
+    const parsed = JSON.parse(jsonMatch[0]);
+    if (parsed.english && parsed.chinese) {
+      return parsed;
     }
-
-    throw new Error("Invalid AI response format");
-  } catch {
-    // 降级：使用模板生成兜底例句
-    return generateFallbackSentence(word, definition);
   }
-}
 
-export function generateFallbackSentence(
-  word: string,
-  definition: string
-): GeneratedSentence {
-  const templates = [
-    {
-      english: `I need to learn the word "${word}" for my exam.`,
-      chinese: `我需要为考试学习"${word}"这个词。`,
-    },
-    {
-      english: `The teacher explained the meaning of "${word}" to the class.`,
-      chinese: `老师向全班解释了"${word}"的含义。`,
-    },
-    {
-      english: `Can you use "${word}" in a sentence?`,
-      chinese: `你能用"${word}"造个句子吗？`,
-    },
-    {
-      english: `"${word}" means ${definition} in Chinese.`,
-      chinese: `"${word}"在中文里的意思是${definition}。`,
-    },
-  ];
-
-  return templates[Math.floor(Math.random() * templates.length)];
+  throw new Error("Invalid AI response format");
 }

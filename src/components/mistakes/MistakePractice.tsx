@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Volume2, Check, X } from "lucide-react";
 import { useTTS } from "@/hooks/useTTS";
 import { compareWords } from "@/lib/text-comparison";
 
@@ -84,7 +85,7 @@ export default function MistakePractice({
         onClick={() => speak(current.word.word)}
         className="mb-6 flex items-center gap-2 rounded-full bg-[#1CB0F6] px-6 py-3 text-white hover:bg-[#1A9FE0]"
       >
-        🔊 听发音
+        <Volume2 className="w-5 h-5" /> 听发音
       </button>
 
       {feedback === null ? (
@@ -112,12 +113,12 @@ export default function MistakePractice({
         </form>
       ) : feedback === "correct" ? (
         <div className="text-[#58CC02] text-center">
-          <div className="text-4xl mb-2">✓</div>
+          <div className="flex justify-center mb-2"><Check className="w-10 h-10" /></div>
           <p className="text-lg font-bold">正确！</p>
         </div>
       ) : (
         <div className="text-[#FF4B4B] text-center">
-          <div className="text-4xl mb-2">✗</div>
+          <div className="flex justify-center mb-2"><X className="w-10 h-10" /></div>
           <p className="text-lg font-bold mb-1">正确答案</p>
           <p className="text-2xl font-bold text-gray-900">
             {current.word.word}

@@ -2,18 +2,18 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 import ieltsData from "../src/data/ielts-core.json";
+import { seedCocaWordLists } from "./seed-coca";
 
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
 
-async function main() {
-  // 检查是否已存在
+async function seedIelts(prisma: PrismaClient) {
   const existing = await prisma.wordList.findFirst({
     where: { name: ieltsData.name, isBuiltin: true },
   });
 
   if (existing) {
-    console.log("IELTS word list already exists, skipping seed.");
+    console.log("IELTS word list already exists, skipping.");
     return;
   }
 
@@ -69,8 +69,13 @@ async function main() {
   }
 
   console.log(
-    `IELTS word list seeded successfully: ${ieltsData.units.length} units, ${ieltsData.units.reduce((sum, u) => sum + u.words.length, 0)} words.`
+    `IELTS word list seeded: ${ieltsData.units.length} units, ${ieltsData.units.reduce((sum, u) => sum + u.words.length, 0)} words.`
   );
+}
+
+async function main() {
+  await seedIelts(prisma);
+  await seedCocaWordLists(prisma);
 }
 
 main()

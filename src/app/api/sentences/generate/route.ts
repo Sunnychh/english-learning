@@ -5,21 +5,24 @@ import { prisma } from "@/lib/prisma";
 import { generateSentence } from "@/lib/ai/sentence-generator";
 import { UserLevel } from "@/generated/prisma/client";
 
-// 简易频率限制：每用户每分钟 10 次
+// 简易频率限制：每用户每分钟 30 次（覆盖连续 3 个 Unit × 10 词）
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
-function checkRateLimit(userId: string): boolean {
+function checkRateLimit(userId: string): { allowed: boolean; retryAfter?: number } {
   const now = Date.now();
   const entry = rateLimitMap.get(userId);
 
   if (!entry || now > entry.resetAt) {
     rateLimitMap.set(userId, { count: 1, resetAt: now + 60000 });
-    return true;
+    return { allowed: true };
   }
 
-  if (entry.count >= 10) return false;
+  if (entry.count >= 30) {
+    const retryAfter = Math.ceil((entry.resetAt - now) / 1000);
+    return { allowed: false, retryAfter };
+  }
   entry.count++;
-  return true;
+  return { allowed: true };
 }
 
 export async function POST(request: Request) {
@@ -30,26 +33,32 @@ export async function POST(request: Request) {
 
   const userId = (session.user as { id: string }).id;
 
-  if (!checkRateLimit(userId)) {
+  const rateCheck = checkRateLimit(userId);
+  if (!rateCheck.allowed) {
     return NextResponse.json(
       { error: "请求过于频繁，请稍后再试" },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { "Retry-After": String(rateCheck.retryAfter ?? 10) },
+      }
     );
   }
 
-  const { wordId } = await request.json();
+  const { wordId, regenerate } = await request.json();
 
   if (!wordId) {
     return NextResponse.json({ error: "缺少 wordId" }, { status: 400 });
   }
 
-  // 检查是否已有例句
-  const existing = await prisma.sentence.findFirst({
-    where: { wordId },
-  });
+  // 非重新生成时，优先返回已有例句
+  if (!regenerate) {
+    const existing = await prisma.sentence.findFirst({
+      where: { wordId },
+    });
 
-  if (existing) {
-    return NextResponse.json(existing);
+    if (existing) {
+      return NextResponse.json(existing);
+    }
   }
 
   // 获取单词和用户等级
@@ -66,17 +75,39 @@ export async function POST(request: Request) {
   }
 
   const level = (user?.level || "BEGINNER") as UserLevel;
-  const generated = await generateSentence(word.word, word.definition, level);
 
-  const sentence = await prisma.sentence.create({
-    data: {
-      wordId,
-      english: generated.english,
-      chinese: generated.chinese,
-      source: "AI_GENERATED",
-      generatedForLevel: level,
-    },
-  });
+  try {
+    const generated = await generateSentence(word.word, word.definition, level);
 
-  return NextResponse.json(sentence);
+    // 重新生成时删除旧例句
+    if (regenerate) {
+      await prisma.sentence.deleteMany({ where: { wordId } });
+    }
+
+    const sentence = await prisma.sentence.create({
+      data: {
+        wordId,
+        english: generated.english,
+        chinese: generated.chinese,
+        source: "AI_GENERATED",
+        generatedForLevel: level,
+      },
+    });
+
+    return NextResponse.json(sentence);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    console.error("[sentence-generate] error:", message);
+
+    // 区分 API 配置问题和临时错误
+    const isConfigError = message.includes("not configured") || message.includes("ModelNotOpen");
+    return NextResponse.json(
+      {
+        error: isConfigError
+          ? "AI 服务未配置或模型未激活，请检查 Volcengine 控制台"
+          : "例句生成失败，请稍后重试",
+      },
+      { status: 502 }
+    );
+  }
 }

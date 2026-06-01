@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { FileSpreadsheet } from "lucide-react";
 
 interface FileUploadProps {
   onFileSelect: (file: File) => void;
@@ -56,7 +57,7 @@ export default function FileUpload({
         className="absolute inset-0 cursor-pointer opacity-0"
       />
       <div className="text-center">
-        <div className="text-4xl mb-3">📄</div>
+        <div className="flex justify-center mb-3"><FileSpreadsheet className="w-10 h-10 text-gray-400" /></div>
         {fileName ? (
           <p className="text-base font-medium text-gray-900">{fileName}</p>
         ) : (

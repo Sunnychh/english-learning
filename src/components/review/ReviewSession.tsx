@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Target } from "lucide-react";
 import SentencePlayer from "@/components/SentencePlayer";
 
 interface ReviewWord {
@@ -56,7 +57,7 @@ export default function ReviewSession({ words }: ReviewSessionProps) {
   if (completed) {
     return (
       <div className="flex flex-col items-center py-16 text-center">
-        <div className="text-6xl mb-4">🎯</div>
+        <div className="flex justify-center mb-4"><Target className="w-14 h-14 text-[#58CC02]" /></div>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
           今日复习完成！
         </h2>

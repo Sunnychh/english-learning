@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Check } from "lucide-react";
 import { signOut } from "next-auth/react";
 
 interface UserSettings {
@@ -183,7 +184,7 @@ export default function SettingsPage() {
           disabled={saving}
           className="w-full rounded-xl bg-[#58CC02] py-3 font-bold text-white hover:bg-[#4CAD02] disabled:opacity-50"
         >
-          {saving ? "保存中..." : saved ? "已保存 ✓" : "保存设置"}
+          {saving ? "保存中..." : saved ? <><Check className="inline w-5 h-5 -mt-0.5" /> 已保存</> : "保存设置"}
         </button>
 
         {/* 分隔线 */}

@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# English Learning
 
-## Getting Started
+面向中文学习者的移动端英语词汇 H5：词表学习、AI 例句、三轮听写、中译英复习与 SM-2 间隔重复，含 XP 与连续打卡。
 
-First, run the development server:
+## 技术栈
+
+- Next.js 16 · React 19 · TypeScript · Tailwind CSS 4
+- Prisma 7 · PostgreSQL · NextAuth.js
+- 火山引擎 API（例句生成）· Web Speech API（TTS）
+
+## 本地开发
+
+**要求：** Node.js ≥ 20.9
 
 ```bash
+npm install
+cp .env.example .env
+# 编辑 .env：DATABASE_URL、NEXTAUTH_SECRET、NEXTAUTH_URL、VOLCENGINE_*
+
+npx prisma migrate deploy
+npx tsx prisma/seed.ts
+
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+浏览器打开 [http://localhost:3000](http://localhost:3000)。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 脚本
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| 命令 | 说明 |
+|------|------|
+| `npm run dev` | 开发服务器 |
+| `npm run build` | 生产构建 |
+| `npm run start` | 运行生产构建 |
+| `npm test` | 单元测试（Jest） |
 
-## Learn More
+## 文档
 
-To learn more about Next.js, take a look at the following resources:
+- [产品全景与实现进度](docs/产品全景与实现进度.md)
+- [设计文档](docs/plans/)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 部署说明
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+应用需 Node 服务端与 PostgreSQL，不适合 GitHub Pages。推荐：**GitHub 托管代码 + Vercel（或 Railway）+ Neon/Supabase 数据库**。环境变量见 `.env.example`。

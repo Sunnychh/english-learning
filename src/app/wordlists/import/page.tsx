@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { PartyPopper } from "lucide-react";
 import FileUpload from "@/components/FileUpload";
 import ImportPreview from "@/components/ImportPreview";
 import { parseExcel, groupByUnit, type ParsedWord } from "@/lib/excel-parser";
@@ -109,7 +110,7 @@ export default function ImportPage() {
 
       {step === "success" && result && (
         <div className="text-center space-y-6">
-          <div className="text-6xl">🎉</div>
+          <div className="flex justify-center"><PartyPopper className="w-14 h-14 text-[#FF9600]" /></div>
           <h2 className="text-xl font-bold">导入成功！</h2>
           <p className="text-gray-500">
             共导入 {result.wordCount} 个单词，分 {result.unitCount} 个单元

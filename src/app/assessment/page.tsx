@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Target } from "lucide-react";
 import { assessmentQuestions } from "@/lib/assessment-data";
 
 const levelLabels = {
@@ -73,7 +74,7 @@ export default function AssessmentPage() {
     return (
       <div className="flex min-h-screen items-center justify-center px-4">
         <div className="w-full max-w-md text-center space-y-6">
-          <div className="text-6xl">🎯</div>
+          <div className="flex justify-center"><Target className="w-14 h-14 text-[#58CC02]" /></div>
           <h1 className="text-2xl font-bold">测试完成！</h1>
           <div className="rounded-2xl bg-white p-8 shadow-lg space-y-4">
             <p className="text-gray-500">你的英语水平</p>

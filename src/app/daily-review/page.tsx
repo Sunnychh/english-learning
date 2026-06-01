@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PartyPopper } from "lucide-react";
 import ReviewSession from "@/components/review/ReviewSession";
 
 interface ReviewWord {
@@ -41,7 +42,7 @@ export default function DailyReviewPage() {
   if (words.length === 0) {
     return (
       <div className="flex min-h-[50vh] flex-col items-center justify-center text-center">
-        <div className="text-6xl mb-4">🎉</div>
+        <div className="flex justify-center mb-4"><PartyPopper className="w-14 h-14 text-[#FF9600]" /></div>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">
           今日全部完成！
         </h2>

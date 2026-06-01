@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Zap, Flame, ArrowRight } from "lucide-react";
 
 interface WordListProgress {
   id: string;
@@ -45,11 +46,11 @@ export default function ProgressOverview({
         </div>
         <div className="rounded-xl bg-[#FF9600]/10 px-4 py-3 text-center flex-1">
           <div className="text-xs text-gray-500">经验值</div>
-          <div className="text-lg font-bold text-[#FF9600]">⚡ {xp}</div>
+          <div className="text-lg font-bold text-[#FF9600] flex items-center justify-center gap-1"><Zap className="w-5 h-5" /> {xp}</div>
         </div>
         <div className="rounded-xl bg-[#FF4B4B]/10 px-4 py-3 text-center flex-1">
           <div className="text-xs text-gray-500">连续打卡</div>
-          <div className="text-lg font-bold text-[#FF4B4B]">🔥 {streakDays}天</div>
+          <div className="text-lg font-bold text-[#FF4B4B] flex items-center justify-center gap-1"><Flame className="w-5 h-5" /> {streakDays}天</div>
         </div>
       </div>
 
@@ -97,7 +98,7 @@ export default function ProgressOverview({
             href="/wordlists"
             className="text-sm font-semibold text-[#58CC02] hover:underline"
           >
-            去添加词表 →
+            去添加词表 <ArrowRight className="inline w-4 h-4" />
           </Link>
         </div>
       )}

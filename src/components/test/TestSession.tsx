@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Star } from "lucide-react";
 import DictationWord from "./DictationWord";
 import DictationFillBlank from "./DictationFillBlank";
 import DictationSentence from "./DictationSentence";
@@ -17,6 +18,7 @@ interface TestSessionProps {
   unitId: string;
   unitName: string;
   words: WordData[];
+  mode?: "word" | "fillblank" | "sentence";
 }
 
 interface RoundResult {
@@ -35,6 +37,7 @@ export default function TestSession({
   unitId,
   unitName,
   words,
+  mode,
 }: TestSessionProps) {
   const [round, setRound] = useState(1);
   const [roundResults, setRoundResults] = useState<RoundResult[]>([]);
@@ -42,8 +45,22 @@ export default function TestSession({
   const [submitting, setSubmitting] = useState(false);
   const router = useRouter();
 
+  const isPractice = !!mode;
+
   // 准备有例句的单词
   const wordsWithSentences = words.filter((w) => w.sentence !== null);
+
+  const modeLabels: Record<string, string> = {
+    word: "听词拼写",
+    fillblank: "句子填空",
+    sentence: "整句听写",
+  };
+
+  const handlePracticeComplete = (results: Array<{ wordId: string; correct: boolean; answer: string }>) => {
+    const correct = results.filter((r) => r.correct).length;
+    setRoundResults([{ correct, total: results.length, details: results }]);
+    setCompleted(true);
+  };
 
   const handleRound1Complete = (results: Array<{ wordId: string; correct: boolean; answer: string }>) => {
     const correct = results.filter((r) => r.correct).length;
@@ -100,13 +117,52 @@ export default function TestSession({
     const totalCorrect = roundResults.reduce((sum, r) => sum + r.correct, 0);
     const totalQuestions = roundResults.reduce((sum, r) => sum + r.total, 0);
     const percentage = totalQuestions > 0 ? totalCorrect / totalQuestions : 0;
+
+    if (isPractice) {
+      return (
+        <div className="flex flex-col items-center py-16 text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">
+            {modeLabels[mode]} · 练习完成
+          </h2>
+          <p className="text-lg text-gray-600 mb-1">
+            {totalCorrect} / {totalQuestions}
+          </p>
+          <p className="text-gray-400 mb-2">{unitName}</p>
+          <p className="text-sm text-gray-400 mb-8">
+            正确率 {Math.round(percentage * 100)}%
+          </p>
+          <div className="flex gap-3">
+            <button
+              onClick={() => {
+                setRoundResults([]);
+                setCompleted(false);
+              }}
+              className="rounded-xl bg-[#FF9600] px-8 py-3 font-bold text-white hover:bg-[#E68600]"
+            >
+              再练一次
+            </button>
+            <button
+              onClick={() => router.back()}
+              className="rounded-xl border border-gray-300 px-8 py-3 font-medium text-gray-600 hover:bg-gray-50"
+            >
+              返回
+            </button>
+          </div>
+        </div>
+      );
+    }
+
     const stars = getStars(percentage);
 
     return (
       <div className="flex flex-col items-center py-16 text-center">
-        <div className="text-5xl mb-4">
-          {"★".repeat(stars)}
-          {"☆".repeat(3 - stars)}
+        <div className="flex gap-1 mb-4">
+          {Array.from({ length: 3 }, (_, i) => (
+            <Star
+              key={i}
+              className={`w-12 h-12 text-[#FF9600] ${i < stars ? "fill-current" : ""}`}
+            />
+          ))}
         </div>
         <h2 className="text-2xl font-bold text-gray-900 mb-2">测验完成！</h2>
         <p className="text-lg text-gray-600 mb-1">
@@ -162,6 +218,51 @@ export default function TestSession({
     );
   }
 
+  // Single-mode practice
+  if (isPractice) {
+    return (
+      <div className="mx-auto max-w-lg px-4">
+        <h1 className="mb-2 text-center text-lg font-semibold text-gray-600 pt-6">
+          {unitName} · {modeLabels[mode]}
+        </h1>
+
+        {mode === "word" && (
+          <DictationWord
+            words={words.map((w) => ({
+              id: w.id,
+              word: w.word,
+              definition: w.definition,
+            }))}
+            onComplete={handlePracticeComplete}
+          />
+        )}
+
+        {mode === "fillblank" && (
+          <DictationFillBlank
+            items={wordsWithSentences.map((w) => ({
+              wordId: w.id,
+              word: w.word,
+              sentence: w.sentence!,
+            }))}
+            onComplete={handlePracticeComplete}
+          />
+        )}
+
+        {mode === "sentence" && (
+          <DictationSentence
+            items={wordsWithSentences.map((w) => ({
+              wordId: w.id,
+              word: w.word,
+              sentence: w.sentence!,
+            }))}
+            onComplete={handlePracticeComplete}
+          />
+        )}
+      </div>
+    );
+  }
+
+  // Full test (3 rounds)
   return (
     <div className="mx-auto max-w-lg px-4">
       <h1 className="mb-2 text-center text-lg font-semibold text-gray-600 pt-6">

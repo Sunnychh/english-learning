@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BookOpen } from "lucide-react";
 import Link from "next/link";
 
 interface WordListItem {
@@ -42,6 +43,20 @@ export default function WordListsPage() {
     }
   };
 
+  const handleRemoveBuiltin = async (wordListId: string) => {
+    if (!confirm("确认移除此词表？移除后可重新添加，已有学习进度不会丢失。")) return;
+    const res = await fetch("/api/wordlists/remove", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ wordListId }),
+    });
+    if (res.ok) {
+      setLists((prev) =>
+        prev.map((l) => (l.id === wordListId ? { ...l, isAdded: false } : l))
+      );
+    }
+  };
+
   if (loading) {
     return (
       <div className="flex min-h-[50vh] items-center justify-center">
@@ -64,7 +79,7 @@ export default function WordListsPage() {
 
       {myLists.length === 0 && builtinLists.length === 0 && (
         <div className="text-center py-16">
-          <div className="text-4xl mb-3">📚</div>
+          <div className="flex justify-center mb-3"><BookOpen className="w-10 h-10 text-gray-400" /></div>
           <p className="text-gray-500">还没有词表</p>
           <p className="text-sm text-gray-400 mt-1">导入 Excel 或添加内置词表开始学习</p>
         </div>
@@ -103,12 +118,20 @@ export default function WordListsPage() {
                   </p>
                 </div>
                 {list.isAdded ? (
-                  <Link
-                    href={`/wordlists/${list.id}`}
-                    className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-600"
-                  >
-                    查看
-                  </Link>
+                  <div className="flex gap-2">
+                    <Link
+                      href={`/wordlists/${list.id}`}
+                      className="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-600"
+                    >
+                      查看
+                    </Link>
+                    <button
+                      onClick={() => handleRemoveBuiltin(list.id)}
+                      className="rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50"
+                    >
+                      移除
+                    </button>
+                  </div>
                 ) : (
                   <button
                     onClick={() => handleAddBuiltin(list.id)}
